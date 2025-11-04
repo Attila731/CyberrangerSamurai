@@ -1,0 +1,377 @@
+<!-- ====== CYBERRANGE – One Page Landing (Elegáns + Cyber háttér) ====== -->
+<a id="top"></a>
+<style>
+  :root{
+    /* Alappaletta – kifinomult, elegáns árnyalatok */
+    --bg:#0b0f16; --bg-2:#0a0e15; --panel:#0f141d; --ink:#0d1117;
+    --fg:#eaf1ff; --muted:#a6b7d9;
+    --accent:#3b82f6;     /* sapphire */
+    --accent-2:#00e5ff;   /* teal/cyan */
+    --accent-3:#8b5cf6;   /* violet */
+    --accent-4:#f6c86e;   /* soft gold */
+    --ring:rgba(59,130,246,.35)
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body, :host{display:block; margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell}
+  .container{width:min(1120px,92%); margin:auto}
+  a{color:inherit; text-decoration:none}
+
+  /* Gombok */
+  .btn{display:inline-flex; gap:.5rem; align-items:center; padding:.8rem 1.1rem; border-radius:999px; border:1px solid rgba(148,163,184,.25); transition:.22s}
+  .btn-primary{
+    color:#0b1220; font-weight:700;
+    background:
+      linear-gradient(180deg, #ffffffaa, #ffffff66) padding-box,
+      linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3)) border-box;
+    border:2px solid transparent; box-shadow:0 10px 28px rgba(59,130,246,.35)
+  }
+  .btn-primary:hover{transform:translateY(-2px) scale(1.01); box-shadow:0 16px 36px rgba(59,130,246,.45)}
+  .btn-ghost{background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:rgba(148,163,184,.45)}
+
+  /* Fejléc */
+  .site-head{position:sticky; top:0; z-index:50; background:linear-gradient(180deg,rgba(11,15,22,.9),rgba(11,15,22,.6),transparent); backdrop-filter:blur(10px)}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+  .logo{font-weight:800; letter-spacing:.08em}
+  .logo-accent{color:var(--accent); text-shadow:0 0 10px rgba(59,130,246,.5)}
+  .nav a{color:var(--muted); margin-left:18px; position:relative}
+  .nav a::after{
+    content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0%;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+    transition:width .22s ease
+  }
+  .nav a:hover{color:var(--fg)}
+  .nav a:hover::after{width:100%}
+
+  /* Hero – floating orbs + gradiensek */
+  .hero{position:relative; overflow:hidden; padding:80px 0 64px; background:
+      radial-gradient(1200px 600px at 20% 0%, rgba(59,130,246,.18), transparent),
+      linear-gradient(180deg, var(--bg) 0%, #090c12 60%, #070a10 100%)}
+  .grid{position:absolute; inset:0; opacity:.25; pointer-events:none; mix-blend-mode:screen;
+    background-image:
+      linear-gradient(transparent 31px, rgba(59,130,246,.08) 32px),
+      linear-gradient(90deg, transparent 31px, rgba(59,130,246,.08) 32px);
+    background-size:32px 32px}
+  /* Lebegő díszítő orbs */
+  .orb{position:absolute; filter:blur(18px); opacity:.55; border-radius:50%}
+  .orb.a{width:220px; height:220px; left:-60px; top:80px; background:radial-gradient(circle at 30% 30%, var(--accent-2), transparent 60%); animation:float 9s ease-in-out infinite}
+  .orb.b{width:280px; height:280px; right:-80px; top:-40px; background:radial-gradient(circle at 70% 40%, var(--accent-3), transparent 60%); animation:float 11s ease-in-out infinite reverse}
+  .orb.c{width:160px; height:160px; right:10%; bottom:-40px; background:radial-gradient(circle at 40% 60%, var(--accent), transparent 60%); animation:float 10s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)}}
+
+  .hero h1{font-size:clamp(30px,4.4vw,52px); line-height:1.15; margin:0 0 12px}
+  .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent
+  }
+  .tag{color:var(--muted); margin:0 0 22px}
+  .cta{display:flex; gap:12px; flex-wrap:wrap}
+
+  /* Hullámos elválasztó */
+  .divider{display:block; width:100%; height:54px}
+  .divider path{fill:url(#wavegrad)}
+
+  /* Szekciók, kártyák – elegáns „glass” és gradient keret */
+  .section{padding:70px 0; background:var(--bg)}
+  .section.alt{background:linear-gradient(180deg,#090c12,var(--bg))}
+  h2{font-size:clamp(22px,2.4vw,30px); margin:0 0 18px}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
+  .card{
+    position:relative; padding:18px; border-radius:16px; transition:.18s;
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03)) padding-box,
+      linear-gradient(140deg,rgba(255,255,255,.15),rgba(255,255,255,0)) border-box;
+    border:1px solid transparent;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 16px 44px rgba(0,229,255,.08), 0 6px 18px rgba(59,130,246,.18)}
+  .icon{width:46px; height:46px; display:grid; place-items:center; border-radius:12px;
+    background:radial-gradient(40px 40px at 50% 20%, rgba(0,229,255,.25), transparent);
+    color:var(--accent); margin-bottom:10px; border:1px solid rgba(255,255,255,.12)
+  }
+  .muted{color:var(--muted)}
+
+  /* „Legördülő” (accordion) – gradient keret + finom arany jelzés */
+  .accordion{display:grid; gap:12px}
+  details{
+    border-radius:14px; background:rgba(255,255,255,.03);
+    border:1px solid transparent;
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)) padding-box,
+      linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3)) border-box;
+  }
+  details[open]{box-shadow:0 10px 30px rgba(59,130,246,.14)}
+  summary{cursor:pointer; list-style:none; padding:14px 16px; font-weight:600; color:var(--fg); position:relative}
+  summary::after{
+    content:''; position:absolute; right:16px; top:50%; width:8px; height:8px; border-radius:50%;
+    background:radial-gradient(circle,var(--accent-4),#e6b85a); transform:translateY(-50%)
+  }
+  summary::-webkit-details-marker{display:none}
+  details .p{padding:0 16px 16px; color:var(--muted)}
+  details[open] .p{animation:reveal .28s ease}
+  @keyframes reveal{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+  /* Kapcsolat */
+  .contact{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
+  .contact-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:22px}
+  .field{display:grid; gap:6px}
+  .input, textarea{
+    background:rgba(255,255,255,.03); border:1px solid rgba(148,163,184,.2); color:var(--fg); border-radius:12px; padding:12px
+  }
+  .input:focus, textarea:focus{outline:none; border-color:var(--ring); box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+  textarea{min-height:140px; resize:vertical}
+  .list{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+  .badge{
+    font-size:12px; letter-spacing:.06em; color:var(--muted);
+    padding:6px 10px; border-radius:999px; border:1px solid transparent;
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015)) padding-box,
+      linear-gradient(90deg,var(--accent-2),var(--accent-3)) border-box;
+  }
+
+  /* Belépő animációk (stagger) */
+  .reveal{opacity:0; animation:fadeUp .6s ease forwards}
+  .reveal.d1{animation-delay:.08s} .reveal.d2{animation-delay:.16s} .reveal.d3{animation-delay:.24s} .reveal.d4{animation-delay:.32s}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+
+  /* Vissza a tetejére gomb */
+  .totop{
+    position:fixed; right:16px; bottom:16px; z-index:60; opacity:.9;
+    background:
+      linear-gradient(180deg,#ffffffaa,#ffffff66) padding-box,
+      linear-gradient(90deg,var(--accent-3),var(--accent-2)) border-box;
+    border:2px solid transparent; border-radius:999px; padding:.6rem .8rem
+  }
+  .totop:hover{transform:translateY(-2px)}
+
+  /* === CYBERSEC háttér (SVG áramkör + scanlines + radar) === */
+  .hero .container{ position:relative; z-index:3 }
+  .grid{ z-index:0 }
+  .cyber-bg{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1 }
+  .orb{ z-index:2 }
+
+  .circuit{ position:absolute; inset:0 }
+  .circuit path{
+    stroke: rgba(0,229,255,.35); stroke-width:1.2; fill:none; stroke-linecap:round;
+    filter: drop-shadow(0 0 6px rgba(0,229,255,.25));
+    stroke-dasharray: 10 14; animation: dash 18s linear infinite;
+  }
+  .circuit path.delay2{ animation-delay:-6s;  stroke: rgba(59,130,246,.35) }   /* kék */
+  .circuit path.delay3{ animation-delay:-12s; stroke: rgba(139,92,246,.35) }  /* viola */
+  @keyframes dash{ to{ stroke-dashoffset:-1000 } }
+
+  .scanlines{
+    position:absolute; inset:0; opacity:.06;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.1) 0 1px, transparent 1px 3px);
+    animation: scan 7s linear infinite;
+  }
+  @keyframes scan{ from{ background-position-y:0 } to{ background-position-y:120px } }
+
+  .radar{
+    position:absolute; inset:-20% -20% auto -20%; height:60%;
+    mix-blend-mode:screen; opacity:.25;
+  }
+  .radar::before{
+    content:""; position:absolute; inset:0;
+    background: conic-gradient(from 0deg, rgba(0,229,255,.35), rgba(0,229,255,0) 55%);
+    -webkit-mask: radial-gradient(closest-side, #000 70%, transparent 72%);
+            mask: radial-gradient(closest-side, #000 70%, transparent 72%);
+    animation: spin 12s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg) } }
+
+  /* Mobil finomítás – kevesebb háttérmozgás */
+  @media (max-width:800px){
+    .contact-grid{grid-template-columns:1fr}
+    .cta{flex-direction:column; align-items:flex-start}
+    .radar{opacity:.15}
+    .scanlines{opacity:.04}
+  }
+</style>
+
+<header class="site-head">
+  <div class="container nav">
+    <div class="logo"><span class="logo-accent">CYBER</span>RANGE</div>
+    <nav>
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#egyedimegoldasok">Egyedi megoldások</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="grid" aria-hidden="true"></div>
+
+  <!-- CyberSec háttérréteg -->
+  <div class="cyber-bg" aria-hidden="true">
+    <svg class="circuit" viewBox="0 0 1600 900" preserveAspectRatio="none">
+      <g>
+        <path d="M50 120 H400 V200 H900 V300 H1400" />
+        <path class="delay2" d="M120 400 H520 V340 H1100 V420 H1500" />
+        <path class="delay3" d="M80 700 H360 V620 H780 V520 H1280" />
+        <path d="M600 80 V220 H720 V260 H1100" />
+        <path class="delay2" d="M200 540 V480 H420 V420 H700" />
+        <path class="delay3" d="M980 160 V280 H1260 V360 H1480" />
+        <circle cx="400" cy="200" r="3" fill="var(--accent-2)"/>
+        <circle cx="900" cy="300" r="3" fill="var(--accent-2)"/>
+        <circle cx="520" cy="340" r="3" fill="var(--accent)"/>
+        <circle cx="1100" cy="420" r="3" fill="var(--accent-3)"/>
+      </g>
+    </svg>
+    <div class="scanlines"></div>
+    <div class="radar"></div>
+  </div>
+
+  <!-- Díszítő orbs -->
+  <div class="orb a" aria-hidden="true"></div>
+  <div class="orb b" aria-hidden="true"></div>
+  <div class="orb c" aria-hidden="true"></div>
+
+  <div class="container">
+    <h1 class="reveal">Hálózatok, konténer szervertermek, <span class="grad">kiberbiztonság</span> – egy kézből</h1>
+    <p class="tag reveal d1">Professzionális hálózat-kiépítés • Konténer alapú szerverterem megoldások • Kiberbiztonsági kiértékelés és tanácsadás</p>
+    <div class="cta reveal d2">
+      <a class="btn btn-primary" href="#kapcsolat">Ajánlatot kérek</a>
+      <a class="btn btn-ghost" href="#szolgaltatasok">Szolgáltatásaink</a>
+    </div>
+    <div class="list reveal d3" style="margin-top:22px" aria-label="Technológiák">
+      <span class="badge">Cisco</span><span class="badge">Fortinet</span><span class="badge">MikroTik</span>
+      <span class="badge">VMware</span><span class="badge">Linux</span><span class="badge">Azure</span><span class="badge">AWS</span>
+    </div>
+  </div>
+
+  <!-- Hullámos elválasztó -->
+  <svg class="divider" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="wavegrad" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stop-color="var(--accent)" />
+        <stop offset="50%" stop-color="var(--accent-2)" />
+        <stop offset="100%" stop-color="var(--accent-3)" />
+      </linearGradient>
+    </defs>
+    <path d="M0,0 C300,100 900,0 1200,100 L1200,120 L0,120 Z"></path>
+  </svg>
+</section>
+
+<section id="szolgaltatasok" class="section alt">
+  <div class="container">
+    <h2 class="reveal">Szolgáltatásaink</h2>
+    <div class="cards">
+      <article class="card reveal d1">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 8h16v4H4zM4 14h16v4H4z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Hálózatok kiépítése</h3>
+        <p class="muted">LAN/WAN tervezés, routing, switching, Wi-Fi, tűzfalak, magas rendelkezésre állás és hardening.</p>
+      </article>
+
+      <article class="card reveal d2">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 7h18v10H3zM7 11h10M7 15h6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Konténer szervertermek</h3>
+        <p class="muted">Gyors telepítésű, moduláris DC megoldások: hűtés, tápellátás, redundancia, megfigyelés.</p>
+      </article>
+
+      <article class="card reveal d3">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3l9 5-9 5-9-5 9-5zm0 10l9 5-9 5-9-5 9-5z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Kiberbiztonsági kiértékelés & tanácsadás</h3>
+        <p class="muted">Érettségi felmérés, kockázatértékelés, megfelelés (ISO 27001, NIS2, GDPR), roadmap és oktatás.</p>
+      </article>
+
+      <article class="card reveal d4">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 12h16M12 4v16" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Üzemeltetés & támogatás</h3>
+        <p class="muted">24/7 monitoring, incidenskezelés, változáskezelés, teljesítmény-optimalizálás és riportok.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="egyedimegoldasok" class="section">
+  <div class="container">
+    <h2 class="reveal">Egyedi, „legördülő” megoldások</h2>
+    <div class="accordion">
+      <details class="reveal d1">
+        <summary>Zero-trust hálózati szegmensek</summary>
+        <div class="p">Mikroszegmentáció, erőforrás-alapú hozzáférés, erős identitás és folyamatos verifikáció.</div>
+      </details>
+      <details class="reveal d2">
+        <summary>Konténer DC testreszabás</summary>
+        <div class="p">Méretre szabott rack-elrendezés, redundáns áramkörök, távfelügyelet és gyors bővíthetőség.</div>
+      </details>
+      <details class="reveal d3">
+        <summary>Védelmi rétegek összehangolása</summary>
+        <div class="p">IDS/IPS, WAF, EDR és SIEM integráció egységes riasztási és reagálási folyamattal.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="kapcsolat" class="section contact">
+  <div class="container contact-grid">
+    <div>
+      <h2 class="reveal">Kapcsolat</h2>
+      <p class="muted reveal d1">Írj nekünk vagy kérj visszahívást – 1 munkanapon belül jelentkezünk.</p>
+
+      <form class="form reveal d2" novalidate>
+        <div class="field">
+          <label for="name">Név</label>
+          <input id="name" class="input" type="text" placeholder="Teljes név" required>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" class="input" type="email" placeholder="nev&#64;ceg.hu" required>
+        </div>
+        <div class="field">
+          <label for="phone">Telefon (opcionális)</label>
+          <input id="phone" class="input" type="tel" placeholder="+36 ..">
+        </div>
+        <div class="field">
+          <label for="msg">Üzenet</label>
+          <textarea id="msg" placeholder="Miben segíthetünk?" required></textarea>
+        </div>
+        <div style="display:flex; align-items:center; gap:.6rem; margin:.4rem 0 1rem">
+          <input id="gdpr" type="checkbox" required>
+          <label for="gdpr" class="muted">Hozzájárulok az adataim kapcsolatfelvétel célú kezeléséhez.</label>
+        </div>
+        <button class="btn btn-primary" type="submit">Üzenet küldése</button>
+        <a class="btn btn-ghost" href="mailto:hello&#64;cyberrange.hu">E-mail küldése</a>
+      </form>
+    </div>
+
+    <aside class="reveal d3">
+      <h2>Elérhetőség</h2>
+      <p class="muted">
+        E-mail: <a href="mailto:hello&#64;cyberrange.hu">hello&#64;cyberrange.hu</a><br>
+        Telefon: <a href="tel:+3612345678">+36 1 234 5678</a><br>
+        Cím: 1111 Budapest, Példa utca 1.
+      </p>
+      <div class="list" aria-label="Minősítések">
+        <span class="badge">ISO 27001</span>
+        <span class="badge">NIS2 Ready</span>
+        <span class="badge">Cisco/Fortinet</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="section" style="padding:36px 0; border-top:1px solid rgba(148,163,184,.15)">
+  <div class="container" style="display:flex; justify-content:space-between; gap:12px; color:var(--muted)">
+    <span>© Cyberrange — Minden jog fenntartva</span>
+    <a class="totop" href="#top" aria-label="Vissza az elejére">↑</a>
+  </div>
+</footer>
